@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Village Desk Lite — Municipal 3-1-1 Core</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">VD</div>
+      <div>
+        <h1>Village Desk Lite</h1>
+        <p>Open-Source Municipal 3-1-1 Intake &amp; Service Request Core</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <nav class="tabs" role="tablist" aria-label="Workspace Views">
+        <button class="tab active" data-view="queue" role="tab" aria-selected="true">Department Queue</button>
+        <button class="tab" data-view="intake" role="tab" aria-selected="false">Submit 3-1-1 Request</button>
+        <button class="tab" data-view="tracker" role="tab" aria-selected="false">Track Ticket</button>
+      </nav>
+      <a class="btn btn-secondary" href="/api/requests.csv" download>Export CSV</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="metrics" aria-label="Queue Summary">
+      <div class="metric">
+        <span class="metric-label">Total Requests</span>
+        <strong id="m-total">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Open / Unassigned</span>
+        <strong id="m-open">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Active in Field</span>
+        <strong id="m-active">0</strong>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Resolved</span>
+        <strong id="m-resolved">0</strong>
+      </div>
+    </section>
+
+    <section id="view-queue" class="panel active">
+      <div class="toolbar">
+        <input id="filter-q" type="search" placeholder="Search ticket ID, title, or address..." />
+        <select id="filter-dept" aria-label="Filter by department">
+          <option value="">All Departments</option>
+        </select>
+        <select id="filter-status" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Category &amp; Issue</th>
+              <th>Location</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="queue-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-intake" class="panel">
+      <h2>Submit a Resident 3-1-1 Service Request</h2>
+      <form id="intake-form" class="form-grid">
+        <label>
+          <span>Category</span>
+          <select name="category" id="intake-category" required></select>
+        </label>
+        <label>
+          <span>Priority</span>
+          <select name="priority" id="intake-priority">
+            <option value="low">Low</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label class="span-2">
+          <span>Summary Title</span>
+          <input name="title" type="text" required minlength="3" placeholder="e.g., Streetlight dark at corner of Oak & 2nd" />
+        </label>
+        <label class="span-2">
+          <span>Street Address or Landmark</span>
+          <input name="location" type="text" required minlength="3" placeholder="e.g., 420 Maplewood Ave" />
+        </label>
+        <label class="span-2">
+          <span>Details</span>
+          <textarea name="description" rows="3" required minlength="5" placeholder="Describe the issue clearly for municipal staff..."></textarea>
+        </label>
+        <label>
+          <span>Reporter Name (Optional)</span>
+          <input name="reporter_name" type="text" placeholder="Full name" />
+        </label>
+        <label>
+          <span>Reporter Email (Optional)</span>
+          <input name="reporter_email" type="email" placeholder="name@example.org" />
+        </label>
+        <div class="span-2 form-actions">
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+          <span id="intake-feedback" class="feedback" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-tracker" class="panel">
+      <h2>Public Ticket Status Tracker</h2>
+      <form id="tracker-form" class="toolbar">
+        <input id="tracker-id" type="text" required placeholder="Enter Ticket ID (e.g., VD-2026-0001)" />
+        <button type="submit" class="btn btn-primary">Lookup Status</button>
+      </form>
+      <div id="tracker-result" class="tracker-card muted">
+        Enter a ticket ID above to view its live department assignment, status, and staff notes.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Village Desk Lite (Apache 2.0) — Built by <a href="https://agints.com" target="_blank" rel="noopener">agints.</a></span>
+    <span>Synthetic municipal sample data</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "village-desk-lite",
+  "version": "1.0.0",
+  "description": "Village Desk Lite: Open-Source Municipal 3-1-1 Intake & Service Request Core (Apache 2.0)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "Apache-2.0",
+  "author": "GESHA LLC (d/b/a Agints.com)",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
